@@ -11,6 +11,7 @@ const xppsTracker = document.getElementById("xppsTracker")
 const clickBtn = document.getElementById("clickBtn");
 const upgradeContainer = document.getElementById("upgradeContainer")
 const autoclickerContainer = document.getElementById("autoclickerContainer")
+const clickImg = document.getElementById("clickImg")
 
 let upgrades = [];
 let autoclickers = [];
@@ -128,6 +129,24 @@ function updateModifiers() {
 function updateClickerImage(){
     //TODO: make the clicker image dynamically update based on how many xpAutoclicker per second in the game.
     // you can make your own images or you can use the resources in /img
+
+
+    if(xpAutoClickerPerSecond === 2){
+           clickImg.src = "img/studentCoffee.png";
+    }else if (xpAutoClickerPerSecond === 4){
+           clickImg.src = "img/studentCoffeeCoffee.png";
+
+    }else if (xpAutoClickerPerSecond === 6){
+                clickImg.src = "img/studentCoffeeCoffeeDev.png";
+    }else if (xpAutoClickerPerSecond === 8){
+                clickImg.src = "img/Graduate.png";
+    }else if (xpAutoClickerPerSecond === 10){
+                     clickImg.src = "img/Prof.png";
+    }
+
+
+
+
 }
 function updateEverything(){
     updateModifiers()
