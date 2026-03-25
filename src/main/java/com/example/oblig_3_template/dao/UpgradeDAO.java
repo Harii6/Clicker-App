@@ -4,16 +4,17 @@ package com.example.oblig_3_template.dao;
 import com.example.oblig_3_template.model.Upgrade;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UpgradeDAO {
 
     List<Upgrade> getAll();
 
-    Upgrade getUpgrade(int theId);
+    List<Upgrade> getUpgrade(int theId);
 
-    Upgrade save(Upgrade upgrade);
+    int save(Upgrade upgrade);
 
-    Upgrade update(Upgrade upgrade);
+    int update(int theId,Upgrade upgrade);
 
     void remove(int TheId);
 }

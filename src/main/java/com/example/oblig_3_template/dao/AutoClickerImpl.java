@@ -2,45 +2,68 @@ package com.example.oblig_3_template.dao;
 
 import com.example.oblig_3_template.model.AutoClicker;
 import jakarta.persistence.EntityManager;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class AutoClickerImpl implements AutoClickerDAO {
 
-    EntityManager entityManager;
+    private  final JdbcTemplate jdbcTemplate;
 
-    public AutoClickerImpl(EntityManager entityManager){this.entityManager = entityManager;}
+    public AutoClickerImpl(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    private static final RowMapper<AutoClicker> rowMapper = (rs, rowNum) ->
+            new AutoClicker(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getInt("cost"),
+                    rs.getInt("cps"),
+                    rs.getString("title")
+            );
 
     @Override
     public List<AutoClicker> getAll() {
-        List<AutoClicker> autoClickers =
-                entityManager.createQuery("SELECT a FROM AutoClicker a",AutoClicker.class).getResultList();
-        return autoClickers;
+        String sql = "SELECT * FROM autoclicker";
+        return jdbcTemplate.query(sql,rowMapper);
     }
 
     @Override
-    public AutoClicker getAutoClicker(int theId) {
-        AutoClicker tempAutoClicker = entityManager.find(AutoClicker.class,theId);
-        return tempAutoClicker;
+    public Optional<AutoClicker> getAutoClicker(int theId) {
+        String sql = "SELECT * FROM autoclicker WHERE id = ?";
+        return jdbcTemplate.query(sql,rowMapper,theId)
+                .stream()
+                .findFirst();
     }
 
     @Override
-    public AutoClicker save(AutoClicker autoClicker) {
-        entityManager.persist(autoClicker);
-        return autoClicker;
+    public int save(AutoClicker autoClicker) {
+        String sql = "INSERT INTO autoclicker(id,name,cost,cps,title) VALUES(?,?,?,?,?)";
+        return jdbcTemplate.update(sql,autoClicker.getId(),autoClicker.getName(),autoClicker.getCost(),
+                autoClicker.getCps(),autoClicker.getTitle());
     }
 
     @Override
-    public AutoClicker update(AutoClicker autoClicker) {
-        entityManager.merge(autoClicker);
-        return autoClicker;
+    public int update(int id,AutoClicker a) {
+        String sql = "UPDATE autoclicker SET name = ?, cost = ?, cps = ?, title = ? WHERE id = ?";
+        return jdbcTemplate.update(
+                sql,
+                a.getName(),
+                a.getCost(),
+                a.getCps(),
+                a.getTitle(),
+                id
+        );
     }
 
     @Override
     public void remove(int TheId) {
-        AutoClicker tempAutoClicker = entityManager.find(AutoClicker.class,TheId);
-        entityManager.remove(tempAutoClicker);
+        String sql = "DELETE FROM autoclicker WHERE id = ?";
+        jdbcTemplate.update(sql,TheId);
     }
 }

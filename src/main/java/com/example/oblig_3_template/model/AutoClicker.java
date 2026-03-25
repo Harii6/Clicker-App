@@ -2,29 +2,27 @@ package com.example.oblig_3_template.model;
 
 import jakarta.persistence.*;
 
-@Entity
-@Table(name = "autoclicker")
+
 public class AutoClicker {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+
     private Integer id;
 
-    @Column(name = "name")
+
     private String name;
 
-    @Column(name = "cost")
+
     private int cost;
 
-    @Column(name = "cps")
+
     private int cps;
 
-    @Column(name = "title")
+
     private String title;
 
     public AutoClicker(){}
 
-    public AutoClicker( String name, int cost, int cps, String title) {
+    public AutoClicker(int id, String name, int cost, int cps, String title) {
+        this.id = id;
         this.name = name;
         this.cost = cost;
         this.cps = cps;

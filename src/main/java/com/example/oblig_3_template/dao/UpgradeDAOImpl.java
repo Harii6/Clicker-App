@@ -4,46 +4,72 @@ package com.example.oblig_3_template.dao;
 import com.example.oblig_3_template.model.AutoClicker;
 import com.example.oblig_3_template.model.Upgrade;
 import jakarta.persistence.EntityManager;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import javax.swing.text.html.Option;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class UpgradeDAOImpl implements UpgradeDAO{
 
-    EntityManager entityManager;
+    private  final JdbcTemplate jdbcTemplate;
 
-    public UpgradeDAOImpl(EntityManager entityManager){this.entityManager = entityManager;}
+    public UpgradeDAOImpl(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+        private static final RowMapper<Upgrade> rowMapper = (rs, rowNum) ->
+            new Upgrade(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getInt("cost"),
+                    rs.getString("title"),
+                    rs.getInt("cpsmulti"),
+                    rs.getInt("clickmulti")
+            );
+
 
 
     @Override
     public List<Upgrade> getAll() {
-        List<Upgrade> upgrades = entityManager.createQuery("SELECT u FROM Upgrade u",Upgrade.class).getResultList();
-        return upgrades;
+        String sql = "SELECT * FROM  upgrade";
+        return jdbcTemplate.query(sql,rowMapper);
     }
 
     @Override
-    public Upgrade getUpgrade(int theId) {
-        Upgrade tempUpgrade = entityManager.find(Upgrade.class,theId);
-        return tempUpgrade;
+    public List<Upgrade> getUpgrade(int theId) {
+        String sql = "SELECT * FROM  upgrade WHERE id = ?";
+        return jdbcTemplate.query(sql,rowMapper,theId);
     }
 
     @Override
-    public Upgrade save(Upgrade upgrade) {
-        entityManager.persist(upgrade);
-        return upgrade;
+    public int save(Upgrade upgrade) {
+        String sql = "INSERT INTO autoclicker(id,name,cost,cps,title) VALUES(?,?,?,?,?,?)";
+        return jdbcTemplate.update(sql,upgrade.getId(),upgrade.getName(),upgrade.getCost()
+                ,upgrade.getTitle(),upgrade.getCpsMulti(),upgrade.getClickMulti());
     }
 
     @Override
-    public Upgrade update(Upgrade upgrade) {
-        entityManager.merge(upgrade);
-        return upgrade;
+    public int update(int theId,Upgrade u) {
+        String sql = "UPDATE upgrade SET name = ?, cost = ?, title = ?, cps_multi = ?, click_multi = ? WHERE id = ?";
+        return jdbcTemplate.update(
+                sql,
+                u.getName(),
+                u.getCost(),
+                u.getTitle(),
+                u.getCpsMulti(),
+                u.getClickMulti(),
+                theId
+        );
     }
 
     @Override
     public void remove(int TheId) {
-        Upgrade tempUpgrade = entityManager.find(Upgrade.class,TheId);
-        entityManager.remove(tempUpgrade);
+        String sql = "DELETE FROM upgrade WHERE id = ?";
+        jdbcTemplate.update(sql,TheId);
 
     }
 }

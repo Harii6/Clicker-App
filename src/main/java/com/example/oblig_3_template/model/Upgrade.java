@@ -2,33 +2,31 @@ package com.example.oblig_3_template.model;
 
 import jakarta.persistence.*;
 
-@Entity
-@Table(name = "upgrade")
+
 public class Upgrade {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+
     private Integer id;
 
-    @Column(name = "name")
+
     private String name;
 
-    @Column(name = "cost")
+
     private int cost;
 
-    @Column(name = "title")
+
     private String title;
 
-    @Column(name = "cpsmulti")
+
     private double cpsMulti;
 
-    @Column(name = "clickmulti")
+
     private double clickMulti;
 
     public Upgrade(){}
 
-    public Upgrade( String name, int cost, String title, double cpsMulti, double clickMulti) {
+    public Upgrade(int id, String name, int cost, String title, double cpsMulti, double clickMulti) {
+        this.id = id;
         this.name = name;
         this.cost = cost;
         this.title = title;
