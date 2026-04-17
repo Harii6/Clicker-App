@@ -1,6 +1,7 @@
 package com.example.oblig_3_template.dao;
 
 
+import com.example.oblig_3_template.model.AutoClicker;
 import com.example.oblig_3_template.model.Upgrade;
 
 import java.util.List;
@@ -10,7 +11,7 @@ public interface UpgradeDAO {
 
     List<Upgrade> getAll();
 
-    List<Upgrade> getUpgrade(int theId);
+    Optional<Upgrade> getUpgrade(int theId);
 
     int save(Upgrade upgrade);
 

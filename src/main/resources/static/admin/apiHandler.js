@@ -11,10 +11,23 @@ class ApiHandler {
         this.fields.forEach(f => {
             const el = document.getElementById(f.inputId);
             if (el.type === "number") {
-                data[f.id] = Number(el.value);
+                if (el.value === "") {
+                    throw new Error(`${f.id} is empty`);
+                }
+                const num = Number(el.value);
+                if (isNaN(num)) {
+                    throw new Error(`${f.id} is not a valid number`);
+                }
+                data[f.id] = num;
             } else {
-                data[f.id] = el.value.trim();
-            }
+                 const value = el.value.trim();
+
+                 if (value === "") {
+                     throw new Error(`${f.id} cannot be empty`);
+                 }
+
+                 data[f.id] = value;
+             }
         });
             return data
     }
@@ -23,6 +36,7 @@ class ApiHandler {
      const response = await fetch(this.baseUrl)
      if (!response.ok) throw new Error("HTTP error " + response.status);
              const data = await response.json();
+             
 
              this.renderTable(data);
      }
@@ -35,21 +49,54 @@ class ApiHandler {
      this.renderTable([data]);
 
      }
+     /*
       async create() {
       const data = this.getInputData()
+      console.log("SENDING TO BACKEND:", data);
       const response = await fetch(this.baseUrl, {
                   method: "POST",
                   headers: {"Content-Type": "application/json"},
                   body: JSON.stringify(data)
               });
+
               if (!response.ok) throw new Error("HTTP error " + response.status);
               await this.loadAll();
 
+      }*/
+
+      async create() {
+          const data = this.getInputData();
+
+          // Check exactly what is being sent
+          console.log("Attempting to send data:", data);
+
+          try {
+              const response = await fetch(this.baseUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(data)
+              });
+
+              if (!response.ok) {
+                  // Get the actual error message from the Spring Boot server
+                  const errorText = await response.text();
+                  console.error("Server rejected the request!");
+                  console.error("Status:", response.status);
+                  console.error("Server Message:", errorText);
+                  return; // Stop here so we don't call loadAll()
+              }
+
+              console.log("Success! Data saved.");
+              await this.loadAll();
+          } catch (err) {
+              console.error("Fetch failed entirely:", err);
+          }
       }
 
       async update(idInputId) {
               const id = document.getElementById(idInputId).value;
               const data = this.getInputData();
+
               const response = await fetch(`${this.baseUrl}/${id}`, {
                   method: "PUT",
                   headers: {"Content-Type": "application/json"},

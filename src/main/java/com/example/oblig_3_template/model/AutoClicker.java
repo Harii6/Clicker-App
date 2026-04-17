@@ -1,7 +1,7 @@
 package com.example.oblig_3_template.model;
 
-import jakarta.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 
 public class AutoClicker {
 
@@ -11,14 +11,15 @@ public class AutoClicker {
     private String name;
 
 
-    private int cost;
+    private Integer cost;
 
 
-    private int cps;
+    private Integer cps;
 
 
     private String title;
 
+    @JsonCreator
     public AutoClicker(){}
 
     public AutoClicker(int id, String name, int cost, int cps, String title) {

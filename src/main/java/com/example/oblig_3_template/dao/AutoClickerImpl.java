@@ -18,6 +18,7 @@ public class AutoClickerImpl implements AutoClickerDAO {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+
     private static final RowMapper<AutoClicker> rowMapper = (rs, rowNum) ->
             new AutoClicker(
                     rs.getInt("id"),
@@ -43,8 +44,8 @@ public class AutoClickerImpl implements AutoClickerDAO {
 
     @Override
     public int save(AutoClicker autoClicker) {
-        String sql = "INSERT INTO autoclicker(id,name,cost,cps,title) VALUES(?,?,?,?,?)";
-        return jdbcTemplate.update(sql,autoClicker.getId(),autoClicker.getName(),autoClicker.getCost(),
+        String sql = "INSERT INTO autoclicker(name,cost,cps,title) VALUES(?,?,?,?)";
+        return jdbcTemplate.update(sql,autoClicker.getName(),autoClicker.getCost(),
                 autoClicker.getCps(),autoClicker.getTitle());
     }
 

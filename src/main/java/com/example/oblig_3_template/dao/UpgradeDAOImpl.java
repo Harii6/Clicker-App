@@ -40,21 +40,21 @@ public class UpgradeDAOImpl implements UpgradeDAO{
     }
 
     @Override
-    public List<Upgrade> getUpgrade(int theId) {
+    public Optional<Upgrade> getUpgrade(int theId) {
         String sql = "SELECT * FROM  upgrade WHERE id = ?";
-        return jdbcTemplate.query(sql,rowMapper,theId);
+        return jdbcTemplate.query(sql,rowMapper,theId).stream().findFirst();
     }
 
     @Override
     public int save(Upgrade upgrade) {
-        String sql = "INSERT INTO autoclicker(id,name,cost,cps,title) VALUES(?,?,?,?,?,?)";
-        return jdbcTemplate.update(sql,upgrade.getId(),upgrade.getName(),upgrade.getCost()
+        String sql = "INSERT INTO upgrade(name,cost,title,cpsMulti,clickMulti) VALUES(?,?,?,?,?)";
+        return jdbcTemplate.update(sql,upgrade.getName(),upgrade.getCost()
                 ,upgrade.getTitle(),upgrade.getCpsMulti(),upgrade.getClickMulti());
     }
 
     @Override
     public int update(int theId,Upgrade u) {
-        String sql = "UPDATE upgrade SET name = ?, cost = ?, title = ?, cps_multi = ?, click_multi = ? WHERE id = ?";
+        String sql = "UPDATE upgrade SET name = ?, cost = ?, title = ?, cpsMulti = ?, clickMulti = ? WHERE id = ?";
         return jdbcTemplate.update(
                 sql,
                 u.getName(),

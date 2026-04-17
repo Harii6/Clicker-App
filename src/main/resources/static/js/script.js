@@ -131,17 +131,16 @@ function updateClickerImage(){
     // you can make your own images or you can use the resources in /img
 
 
-    if(xpAutoClickerPerSecond === 2){
-           clickImg.src = "img/studentCoffee.png";
-    }else if (xpAutoClickerPerSecond === 4){
-           clickImg.src = "img/studentCoffeeCoffee.png";
-
-    }else if (xpAutoClickerPerSecond === 6){
-                clickImg.src = "img/studentCoffeeCoffeeDev.png";
-    }else if (xpAutoClickerPerSecond === 8){
-                clickImg.src = "img/Graduate.png";
-    }else if (xpAutoClickerPerSecond === 10){
-                     clickImg.src = "img/Prof.png";
+    if (xpAutoClickerPerSecond >= 10) {
+        clickImg.src = "img/Prof.png";
+    } else if (xpAutoClickerPerSecond >= 8) {
+        clickImg.src = "img/Graduate.png";
+    } else if (xpAutoClickerPerSecond >= 6) {
+        clickImg.src = "img/studentCoffeeCoffeeDev.png";
+    } else if (xpAutoClickerPerSecond >= 4) {
+        clickImg.src = "img/studentCoffeeCoffee.png";
+    } else {
+        clickImg.src = "img/studentCoffee.png";
     }
 
 

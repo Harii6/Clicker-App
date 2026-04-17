@@ -1,5 +1,6 @@
 package com.example.oblig_3_template.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.*;
 
 
@@ -12,7 +13,7 @@ public class Upgrade {
     private String name;
 
 
-    private int cost;
+    private Integer cost;
 
 
     private String title;
@@ -23,6 +24,7 @@ public class Upgrade {
 
     private double clickMulti;
 
+    @JsonCreator
     public Upgrade(){}
 
     public Upgrade(int id, String name, int cost, String title, double cpsMulti, double clickMulti) {
