@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <nav class="navbar navbar-dark bg-dark mb-4 px-3">
+        <span class="navbar-brand">Admin Panel</span>
+        <a class="btn btn-outline-light" href="index.html">Main View</a>
+    </nav>
+
+    <div class="card mb-4">
+        <div class="card-header">Create / Update</div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="form-label">Entity Type</label>
+                <select id="entityType" class="form-select">
+                    <option value="autoclicker">AutoClicker</option>
+                    <option value="upgrade">Upgrade</option>
+                </select>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <input id="name" class="form-control" placeholder="Name">
+                </div>
+
+                <div class="col-md-3">
+                    <input id="cost" class="form-control" placeholder="Cost">
+                </div>
+
+                <div class="col-md-3">
+                    <input id="cps_autoclicker" class="form-control" placeholder="CPS">
+                </div>
+
+                <div class="col-md-3">
+                    <input id="title" class="form-control" placeholder="Title">
+                </div>
+            </div>
+
+            <div class="row g-2 mt-2">
+                <div class="col-md-6">
+                    <input id="cpsMulti_upgrade" class="form-control" placeholder="CPS Multiplier">
+                </div>
+
+                <div class="col-md-6">
+                    <input id="clickMulti_upgrade" class="form-control" placeholder="Click Multiplier">
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-success" id="createBtn">Create</button>
+                <button class="btn btn-primary" id="updateBtn">Update</button>
+                <button class="btn btn-danger" id="deleteBtn">Delete</button>
+                <button class="btn btn-secondary" id="getOneBtn">Get One</button>
+                <button class="btn btn-dark" id="getAllBtn">Get All</button>
+            </div>
+
+            <input type="number" id="idInput" class="form-control mt-3" placeholder="Enter ID">
+
+        </div>
+    </div>
+
+    <div class="accordion">
+
+        <div class="accordion-item">
+            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#auto">
+                AutoClickers
+            </button>
+
+            <div id="auto" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                    <table class="table table-striped">
+                        <tbody id="autoClickerTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item mt-3">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#upg">
+                Upgrades
+            </button>
+
+            <div id="upg" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                    <table class="table table-striped">
+                        <tbody id="upgradeTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="apiHandler.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
